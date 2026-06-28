@@ -12,17 +12,17 @@ ConditionPathExists=/etc/tgt/targets.conf
 Type=forking
 Environment=TGTD_CONFIG=/etc/tgt/targets.conf
 
-ExecStart=/usr/sbin/tgtd
-ExecStartPost=/usr/sbin/tgtadm --op update --mode sys --name State -v offline
-ExecStartPost=/usr/sbin/tgtadm --op update --mode sys --name State -v ready
-ExecStartPost=/usr/sbin/tgt-admin -e -c ${TGTD_CONFIG}
+ExecStart=/usr/bin/tgtd
+ExecStartPost=/usr/bin/tgtadm --op update --mode sys --name State -v offline
+ExecStartPost=/usr/bin/tgtadm --op update --mode sys --name State -v ready
+ExecStartPost=/usr/bin/tgt-admin -e -c ${TGTD_CONFIG}
 
-ExecReload=/usr/sbin/tgt-admin --update ALL -f -c ${TGTD_CONFIG}
+ExecReload=/usr/bin/tgt-admin --update ALL -f -c ${TGTD_CONFIG}
 
-ExecStop=/usr/sbin/tgtadm --op update --mode sys --name State -v offline
-ExecStop=/usr/sbin/tgt-admin --offline ALL
-ExecStop=/usr/sbin/tgt-admin --update ALL -c /dev/null -f
-ExecStop=/usr/sbin/tgtadm  --op delete --mode system
+ExecStop=/usr/bin/tgtadm --op update --mode sys --name State -v offline
+ExecStop=/usr/bin/tgt-admin --offline ALL
+ExecStop=/usr/bin/tgt-admin --update ALL -c /dev/null -f
+ExecStop=/usr/bin/tgtadm  --op delete --mode system
 
 # Exit code: 107 tgtd not running
 ProtectHostname=true
